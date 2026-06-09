@@ -447,9 +447,9 @@ struct Glitch : vivid::OperatorBase, vivid::AudioProcessable {
         uint32_t sr     = ctx->sample_rate;
 
         auto  metro     = vivid::metronome_transport(ctx);
-        float cur_phase = (clock.int_value() == vivid::kClockSourceMetronome)
+        float cur_phase = (clock.int_value() == vivid::kClockModeMetronome)
                           ? metro.beat_phase : phase.value;
-        float bpm       = (clock.int_value() == vivid::kClockSourceMetronome)
+        float bpm       = (clock.int_value() == vivid::kClockModeMetronome)
                           ? metro.bpm : 0.0f;
 
         float wet = mix.value;
